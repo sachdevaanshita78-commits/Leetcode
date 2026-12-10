@@ -1,0 +1,22 @@
+class Solution {
+    public int[] arrayChange(int[] nums, int[][] operations) {
+        HashMap<Integer, Integer> map=new HashMap<>();
+        for (int i=0;i<nums.length;i++){
+            map.put(nums[i],i);
+        }
+        for (int i=0;i<operations.length;i++){
+            int num=operations[i][0];
+            int num2=operations[i][1];
+            int index=map.get(num);
+            map.remove(num);
+            map.put(num2,index);
+        }
+    
+        int[] arr=new int[nums.length];
+        for (Map.Entry<Integer,Integer> entry:map.entrySet()){
+            int index=entry.getValue();
+            arr[index]=entry.getKey();
+        }
+        return arr;
+    }
+}
