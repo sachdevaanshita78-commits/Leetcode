@@ -1,0 +1,43 @@
+Unoptimise: with O(N) extra space after excluding output array
+class Solution {
+    public int[] productExceptSelf(int[] nums) {
+        int[] prefix=new int[nums.length];
+        int[] suffix=new int[nums.length];
+        int[] product=new int[nums.length];
+        int mult=1;  
+        prefix[0]=1;      
+        suffix[nums.length-1]=1; 
+        for(int i=1;i<nums.length;i++){
+            mult*=nums[i-1];s
+            prefix[i]=mult;
+        }
+        mult=1;
+        for (int j=nums.length-2;j>=0;j--){
+            mult*=nums[j+1];
+            suffix[j]=mult;
+        }
+        for (int i=0;i<nums.length;i++){
+            product[i]=prefix[i]*suffix[i];
+        }
+        return product;
+
+    }
+}
+
+Optimised SC
+class Solution {
+    public int[] productExceptSelf(int[] nums) {
+        int prefix=1;
+        int[] arr=new int[nums.length];
+        for (int i=0;i<nums.length;i++){
+            arr[i]=prefix;
+            prefix*=nums[i];
+        }
+        int suffix=1;
+        for (int i=nums.length-1;i>=0;i--){
+            arr[i]*=suffix;
+            suffix*=nums[i];
+        }
+        return arr;
+    }
+}
