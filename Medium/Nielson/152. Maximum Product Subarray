@@ -1,0 +1,38 @@
+class Solution {
+    public int maxProduct(int[] nums) {
+        if (nums.length==1)return nums[0];
+        int product=1;
+        int maxProduct=nums[0];
+        int maxEle=nums[0];
+        boolean isDigit=false;
+        for (int i=0;i<nums.length;i++){
+            if (nums[i]!=0)isDigit=true;
+            product*=nums[i];
+        }
+        if (product>0 || (!isDigit))return product;
+        else{
+            int prefix=1;
+            int suffix=1;
+            for (int i=1;i<nums.length;i++){
+                if (nums[i-1]==0){
+                    prefix=1;
+                    continue;
+                }
+                prefix*=nums[i-1];
+
+                maxProduct=Math.max(prefix,maxProduct);
+                if (nums[i]>maxEle)maxEle=nums[i];
+            }
+            for (int i=nums.length-2;i>=0;i--){
+                if (nums[i+1]==0){
+                    suffix=1;
+                    continue;
+                }
+                suffix*=nums[i+1];
+                maxProduct=Math.max(suffix,maxProduct);
+            }
+        }
+        
+        return maxProduct<maxEle?maxEle:maxProduct;
+    }
+}
